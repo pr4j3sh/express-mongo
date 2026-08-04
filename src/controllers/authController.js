@@ -30,7 +30,9 @@ const register = asyncHandler(async (req, res) => {
     throw new Error("Failed to create user");
   }
 
-  res.status(201).json({ success: true, user: user });
+  const { password: _password, token, tokenExpiry, ...safeUser } = user.toObject();
+
+  res.status(201).json({ success: true, user: safeUser });
 });
 
 const login = asyncHandler(async (req, res) => {});
